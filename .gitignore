@@ -1,0 +1,38 @@
+
+# Go binaries
+/bin/
+/main
+/main.exe
+*.exe
+*.out
+*.test
+
+# Go build cache
+*.a
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Coverage reports
+coverage.out
+coverage.html
