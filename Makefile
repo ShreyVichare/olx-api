@@ -1,7 +1,7 @@
 .PHONY: build run
 
 build:
-	@go build -o bin/main.exe main.go
+	@go build -o bin/api.exe ./cmd/api
 
 run: build
-	@./bin/main.exe
+	@./bin/api.exe
