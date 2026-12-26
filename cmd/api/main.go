@@ -1,24 +1,22 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"net/http"
-
 	"time"
 
 	"github.com/ShreyVichare/olx-api/internal/config"
+	"github.com/ShreyVichare/olx-api/internal/handlers"
 )
 
 func main() {
 
-	mux := http.NewServeMux()
 	cfg := config.MustLoad()
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(`{"status":"ok"}`))
-	})
+	fmt.Println("starting olz server")
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /healthz", handlers.Health)
 
 	srv := http.Server{
 		Addr:         ":" + cfg.Port,
@@ -27,6 +25,8 @@ func main() {
 		WriteTimeout: time.Second * 30,
 		IdleTimeout:  time.Second * 60,
 	}
+
+	log.Printf("Server is listening on %s", srv.Addr)
 
 	if err := srv.ListenAndServe(); err != nil {
 		log.Fatalf("Server Failed: %v", err)

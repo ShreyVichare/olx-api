@@ -1,7 +1,4 @@
 $kind: http-request
-url: http://127.0.0.1:8090/healthz
+url: http://127.0.0.1:8088/healthz
 method: GET
-body:
-  type: json
-  content: ""
 order: 1000
