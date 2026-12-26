@@ -1,4 +1,0 @@
-$kind: http-request
-url: https://olx-api-a5x8.onrender.com/healthz
-method: GET
-order: 2000
